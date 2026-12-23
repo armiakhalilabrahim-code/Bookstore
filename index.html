@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#064b43">
+  <meta name="description" content="BOOKS Store — books bring people together. Connect with us.">
+  <title>BOOKS Store | Find Your Next Story</title>
+  <style>
+    :root {
+      --green: #064b43;
+      --green-deep: #033b35;
+      --cream: #fffdf0;
+      --cream-2: #f5f0dc;
+      --ink: #123b35;
+      --muted: #66746b;
+      --red: #d92c28;
+      --line: rgba(6,75,67,.14);
+      --shadow: 0 22px 70px rgba(4,45,39,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .page { min-height: 100vh; overflow: hidden; }
+    .topbar {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-mini { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mini img {
+      width: 54px; height: 54px; object-fit: cover; border-radius: 50%;
+      border: 1px solid var(--line);
+    }
+    .brand-mini span { font-weight: 850; letter-spacing: .12em; font-size: 13px; }
+    .top-note {
+      font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--muted); font-weight: 700;
+    }
+    .hero {
+      width: min(1120px, calc(100% - 40px));
+      margin: 18px auto 70px;
+      min-height: 560px;
+      border-radius: 30px;
+      background: var(--green);
+      color: var(--cream);
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      padding: 54px 28px 48px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border: 1px solid rgba(255,253,240,.13);
+      border-radius: 50%; z-index: -1;
+    }
+    .hero::before { width: 490px; height: 490px; }
+    .hero::after { width: 610px; height: 610px; }
+    .hero-inner { max-width: 700px; }
+    .logo-frame {
+      width: clamp(180px, 26vw, 270px);
+      aspect-ratio: 1;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--cream);
+      box-shadow: 0 14px 40px rgba(0,0,0,.16);
+    }
+    .logo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .eyebrow {
+      font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+      color: #d9e5d7; font-weight: 750; margin: 0 0 14px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: .98; letter-spacing: -.045em;
+      margin: 0; font-weight: 700;
+    }
+    .hero-copy {
+      max-width: 490px; margin: 20px auto 0;
+      color: rgba(255,253,240,.82); line-height: 1.75; font-size: 15px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 28px; padding: 14px 22px;
+      border-radius: 999px; background: var(--cream); color: var(--green);
+      text-decoration: none; font-size: 13px; font-weight: 800;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 25px #001d1970; }
+    .section {
+      width: min(900px, calc(100% - 40px)); margin: 0 auto 74px; text-align: center;
+    }
+    .section-kicker {
+      color: #9a5a42; font-size: 10px; font-weight: 850;
+      letter-spacing: .25em; text-transform: uppercase;
+    }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 4vw, 43px); line-height: 1.1;
+      margin: 12px 0 12px; letter-spacing: -.03em;
+    }
+    .section-intro { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0 auto 28px; }
+    .links {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px; max-width: 700px; margin: 0 auto;
+    }
+    .link-card {
+      min-height: 82px; display: flex; align-items: center; gap: 15px;
+      padding: 17px 19px; border: 1px solid var(--line); border-radius: 17px;
+      background: rgba(255,255,255,.55); text-decoration: none; text-align: left;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .link-card:hover { transform: translateY(-3px); border-color: rgba(6,75,67,.38); background: white; }
+    .link-icon {
+      width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px;
+      display: grid; place-items: center; background: var(--cream-2); color: var(--green);
+    }
+    .link-icon svg { width: 21px; height: 21px; }
+    .link-copy { min-width: 0; flex: 1; }
+    .link-copy strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .link-copy small { display: block; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+    .arrow { color: #87958c; font-size: 19px; }
+    .quote {
+      width: min(900px, calc(100% - 40px)); margin: 0 auto 76px;
+      padding: 35px 28px; text-align: center; border-radius: 22px;
+      background: var(--cream-2);
+    }
+    .quote-mark { color: var(--red); font: 48px Georgia, serif; line-height: .7; }
+    .quote p { margin: 10px 0 0; font: italic clamp(20px, 3vw, 28px) Georgia, serif; }
+    footer {
+      background: var(--green-deep); color: rgba(255,253,240,.78);
+      padding: 26px 20px; text-align: center; font-size: 11px; letter-spacing: .06em;
+    }
+    footer strong { color: var(--cream); letter-spacing: .16em; }
+    @media (max-width: 600px) {
+      .topbar { width: calc(100% - 30px); padding: 14px 0; }
+      .top-note { font-size: 9px; letter-spacing: .1em; text-align: right; }
+      .hero { width: calc(100% - 24px); min-height: 510px; margin: 10px auto 55px; border-radius: 23px; padding: 42px 20px; }
+      .hero::before { width: 340px; height: 340px; }
+      .hero::after { width: 430px; height: 430px; }
+      .links { grid-template-columns: 1fr; }
+      .section { margin-bottom: 58px; }
+      .quote { margin-bottom: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand-mini" href="#home" aria-label="BOOKS Store home">
+        <img src="assets/books-store-logo.jpg" alt="BOOKS Store logo">
+        <span>BOOKS STORE</span>
+      </a>
+      <div class="top-note">Books bring people together</div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-inner">
+          <div class="logo-frame">
+            <img src="assets/books-store-logo.jpg" alt="BOOKS Store logo with Santa hat">
+          </div>
+          <p class="eyebrow">A little world of stories</p>
+          <h1>Find your<br>next story.</h1>
+          <p class="hero-copy">Every book opens a new world. Follow BOOKS Store and stay close to the stories, ideas, and pages we love.</p>
+          <a class="hero-cta" href="#connect">Connect with us <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section" id="connect">
+        <div class="section-kicker">Stay connected</div>
+        <h2>Let’s keep in touch.</h2>
+        <p class="section-intro">Choose your favorite way to reach BOOKS Store.</p>
+
+        <div class="links">
+          <a class="link-card" href="https://wa.me/201552548073" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 8.5c.4 2.5 2.5 4.6 5 5l1.1-1.1 2 1c-.2 1.2-1.1 2-2.4 2-3.5-.4-6.2-3.1-6.6-6.6 0-1.3.8-2.2 2-2.4l1 2-1.1 1.1Z"/></svg>
+            </span>
+            <span class="link-copy"><strong>WhatsApp</strong><small>01552548073</small></span>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="https://www.facebook.com/share/1JdebN3aou/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2H7.2v3.2H10V21h3.4Z"/></svg>
+            </span>
+            <span class="link-copy"><strong>Facebook</strong><small>Follow our page</small></span>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="https://www.instagram.com/booksstore_eg?avpt=MzluemZhYzd0ajI4&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="link-copy"><strong>Instagram</strong><small>@booksstore_eg</small></span>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="mailto:Boookestore@gmail.com">
+            <span class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            </span>
+            <span class="link-copy"><strong>Email</strong><small>Boookestore@gmail.com</small></span>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="quote">
+        <div class="quote-mark">“</div>
+        <p>Books bring people together.</p>
+      </section>
+    </main>
+
+    <footer><strong>BOOKS STORE</strong><br><br>Made for readers, made for stories.</footer>
+  </div>
+</body>
+</html>
